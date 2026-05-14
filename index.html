@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGNALSHIFT</title>
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!--
+  I chose video art because the video is very abstract and visual. I wanted the
+  page to feel like part of the piece, not just a normal video player sitting on a
+  plain website. The video in the background is used as a soft ghost
+  layer so the artwork feels like it is spreading outside the player.
+
+  My extra feature is the four viewing modes. Each mode changes the video filter,
+  background mood and current mode text. This fits the video art context because
+  the interaction changes how users experience the same video. I also customised
+  the play, skip, progress and volume controls so everything feels like one
+  consistent interface.
+  -->
+
+  <video class="ghost-video ghost-one" autoplay muted loop playsinline>
+    <source src="https://thelongesthumstore.sgp1.cdn.digitaloceanspaces.com/IM-2250/miac.mp4" type="video/mp4">
+  </video>
+
+  <video class="ghost-video ghost-two" autoplay muted loop playsinline>
+    <source src="https://thelongesthumstore.sgp1.cdn.digitaloceanspaces.com/IM-2250/miac.mp4" type="video/mp4">
+  </video>
+
+  <div class="glitch-block block-one"></div> 
+  <div class="glitch-block block-two"></div>
+  <div class="glitch-block block-three"></div>
+
+  <header class="page-header">
+    <p class="eyebrow">Video Art Experience</p>
+    <h1>SIGNALSHIFT</h1>
+  </header>
+
+  <main class="main-grid">
+    <section class="video-area">
+      <video id="custom-video-player">
+        <source src="https://thelongesthumstore.sgp1.cdn.digitaloceanspaces.com/IM-2250/miac.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <aside class="mode-list">
+      <p class="panel-title">Viewing Modes</p>
+
+      <button class="mode-btn active" data-mode="0">
+        <span>MODE 01</span>
+        <small>Base Signal</small>
+      </button>
+
+      <button class="mode-btn" data-mode="1">
+        <span>MODE 02</span>
+        <small>Signal Bloom</small>
+      </button>
+
+      <button class="mode-btn" data-mode="2">
+        <span>MODE 03</span>
+        <small>Pulse Distortion</small>
+      </button>
+
+      <button class="mode-btn" data-mode="3">
+        <span>MODE 04</span>
+        <small>Slow Fade</small>
+      </button>
+    </aside>
+
+    <section class="controls">
+      <button id="previous-btn" class="control-btn">⏮</button>
+      <button id="play-pause-btn" class="play-btn">▶</button>
+      <button id="next-btn" class="control-btn">⏭</button>
+
+      <div class="progress-bar">
+        <span id="progress-bar-fill"></span>
+      </div>
+
+      <span id="time-display">0:00 / 0:00</span>
+
+      <span class="divider"></span>
+
+      <span class="volume-icon">🔊</span>
+      <input id="volume-slider" type="range" min="0" max="1" step="0.01" value="1">
+    </section>
+
+    <section class="about-panel">
+      <p class="panel-title">About This Piece</p>
+      <p>
+        Signal Shift is a video art project that explores how the same moving image can feel different 
+        depending on colour, effects and mood. The visuals constantly change with the rhythm, creating a shifting 
+        and immersive viewing experience. 
+      </p>
+      <p>
+        The viewing modes let users interpret the same piece in different ways by 
+        changing intensity and atmosphere.
+      </p>
+    </section>
+
+    <section class="current-panel">
+      <p class="panel-title">Current Mode</p>
+      <h2 id="mode-title">MODE 01</h2>
+      <p id="mode-description">Base Signal - The image stays close to its original state.</p>
+    </section>
+  </main>
+</body>
+</html>
